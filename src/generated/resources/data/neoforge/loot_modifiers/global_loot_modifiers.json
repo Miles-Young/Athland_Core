@@ -1,6 +1,10 @@
 {
   "entries": [
-    "athland:add_hydrogel_to_fishing"
+    "athland:add_hydrogel_to_fishing",
+    "athland:add_mixed_seeds_to_short_grass",
+    "athland:add_mixed_seeds_to_tall_grass",
+    "athland:add_mixed_seeds_to_fern",
+    "athland:add_mixed_seeds_to_large_fern"
   ],
   "replace": false
 }

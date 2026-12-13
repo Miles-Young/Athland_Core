@@ -1,6 +1,7 @@
 package com.miles.athland;
 
 import com.mojang.logging.LogUtils;
+import com.miles.athland.block.AthlandBlocks;
 import com.miles.athland.component.AthlandComponents;
 import com.miles.athland.item.AthlandItems;
 import net.minecraft.core.registries.Registries;
@@ -40,11 +41,17 @@ public class Athland {
                 output.accept(AthlandItems.SALTED_EGG_OPENED.get());
                 output.accept(AthlandItems.PIDAN.get());
                 output.accept(AthlandItems.PIDAN_OPENED.get());
+                output.accept(AthlandItems.MIXED_SEEDS.get());
+                output.accept(AthlandItems.TOMATO.get());
+                output.accept(AthlandItems.GOLDEN_TOMATO.get());
+                output.accept(AthlandItems.TOMATO_SEEDS.get());
+                output.accept(AthlandItems.TOMATO_SEED_PACKET.get());
             })
             .build());
 
     public Athland(IEventBus modEventBus) {
         AthlandComponents.DATA_COMPONENTS.register(modEventBus);
+        AthlandBlocks.BLOCKS.register(modEventBus);
         AthlandItems.ITEMS.register(modEventBus);
         CREATIVE_MODE_TABS.register(modEventBus);
     }

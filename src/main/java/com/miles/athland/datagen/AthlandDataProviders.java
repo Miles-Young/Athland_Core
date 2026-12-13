@@ -26,9 +26,11 @@ public final class AthlandDataProviders {
         generator.addProvider(event.includeServer(), new AthlandLootTableProvider(output, registries));
         generator.addProvider(event.includeServer(), new AthlandLootModifiers(output, registries));
         generator.addProvider(event.includeServer(), new AthlandRecipeProvider(output, registries));
+        generator.addProvider(event.includeServer(), new AthlandItemTagsProvider(output, registries, existingFileHelper));
 
         // 客户端资源：物品模型与语言文件
         generator.addProvider(event.includeClient(), new AthlandItemModelProvider(output, Athland.MODID, existingFileHelper));
+        generator.addProvider(event.includeClient(), new AthlandBlockStateProvider(output, existingFileHelper));
         generator.addProvider(event.includeClient(), new AthlandLanguageProvider(output, Athland.MODID, "en_us"));
         generator.addProvider(event.includeClient(), new AthlandLanguageProvider(output, Athland.MODID, "zh_cn"));
     }

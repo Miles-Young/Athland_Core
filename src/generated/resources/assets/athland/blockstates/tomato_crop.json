@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "athland:block/tomato_crop_stage1"
+    },
+    "age=1": {
+      "model": "athland:block/tomato_crop_stage2"
+    },
+    "age=2": {
+      "model": "athland:block/tomato_crop_stage3"
+    },
+    "age=3": {
+      "model": "athland:block/tomato_crop_stage4"
+    },
+    "age=4": {
+      "model": "athland:block/tomato_crop_stage5"
+    },
+    "age=5": {
+      "model": "athland:block/tomato_crop_stage6"
+    },
+    "age=6": {
+      "model": "athland:block/tomato_crop_stage7"
+    },
+    "age=7": {
+      "model": "athland:block/tomato_crop_stage8"
+    }
+  }
+}

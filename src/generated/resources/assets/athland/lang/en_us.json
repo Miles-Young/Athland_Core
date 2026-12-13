@@ -1,9 +1,15 @@
 {
+  "block.athland.tomato_crop": "Tomato Plant",
   "item.athland.fried_egg": "Fried Egg",
+  "item.athland.golden_tomato": "Golden Tomato",
   "item.athland.hydrogel": "Hydrogel",
+  "item.athland.mixed_seeds": "Mixed Seeds",
   "item.athland.pidan": "Pidan",
   "item.athland.pidan_opened": "Peeled Pidan",
   "item.athland.salted_egg": "Salted Egg",
   "item.athland.salted_egg_opened": "Peeled Salted Egg",
+  "item.athland.tomato": "Tomato",
+  "item.athland.tomato_seed_packet": "Tomato Seed Packet",
+  "item.athland.tomato_seeds": "Tomato Seeds",
   "itemGroup.athland": "Athland"
 }

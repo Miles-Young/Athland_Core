@@ -1,10 +1,15 @@
 package com.miles.athland.item;
 
 import com.miles.athland.Athland;
+import com.miles.athland.block.AthlandBlocks;
 import com.miles.athland.component.AthlandComponents;
 import com.miles.athland.component.OxygenRestore;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemNameBlockItem;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -82,4 +87,57 @@ public final class AthlandItems {
      */
     public static final DeferredItem<Item> PIDAN = ITEMS.register("pidan",
         () -> new OpenableFoodItem(() -> PIDAN_OPENED.get(), new Item.Properties()));
+
+    /**
+     * 混合种子：破坏杂草（短草 / 高草 / 蕨 / 大蕨）时概率获得，右键在耕地上种下一株随机作物。
+     *
+     * <p>候选作物来自 {@code athland:mixed_seed_pool} 标签。
+     */
+    public static final DeferredItem<Item> MIXED_SEEDS = ITEMS.register("mixed_seeds",
+        () -> new MixedSeedsItem(new Item.Properties()));
+
+    /**
+     * 番茄种子：番茄植株方块的 BlockItem（与原版 {@code minecraft:wheat_seeds} 同构）。
+     *
+     * <p>因此种植规则直接复用原版 {@code BlockItem#place}，也天然能被混合种子委托种植。
+     *
+     * <p>用 {@link ItemNameBlockItem} 而不是 {@link BlockItem}：普通 BlockItem 的
+     * {@code getDescriptionId()} 继承自方块，会导致物品名被显示成方块名；原版的小麦种子同理。
+     */
+    public static final DeferredItem<Item> TOMATO_SEEDS = ITEMS.register("tomato_seeds",
+        () -> new ItemNameBlockItem(AthlandBlocks.TOMATO_CROP.get(), new Item.Properties()));
+
+    /**
+     * 番茄：番茄植株成熟收获的果实。
+     *
+     * <p>营养 4 点（2 格），饱和度 0.3（实际 2.4），对标原版苹果。
+     */
+    public static final DeferredItem<Item> TOMATO = ITEMS.register("tomato",
+        () -> new Item(new Item.Properties()
+            .food(new FoodProperties.Builder()
+                .nutrition(4)
+                .saturationModifier(0.3F)
+                .build())));
+
+    /**
+     * 金番茄：成熟番茄植株收获时约 2% 概率额外掉落。
+     *
+     * <p>营养 8 点（4 格），饱和度 0.8（实际 12.8），对标熟牛肉 / 煎蛋档；
+     * 额外给生命恢复 II 30 秒。
+     */
+    public static final DeferredItem<Item> GOLDEN_TOMATO = ITEMS.register("golden_tomato",
+        () -> new Item(new Item.Properties()
+            .food(new FoodProperties.Builder()
+                .nutrition(8)
+                .saturationModifier(0.8F)
+                .effect(() -> new MobEffectInstance(MobEffects.REGENERATION, 600, 1), 1.0F)
+                .build())));
+
+    /**
+     * 番茄种子包：原版工作台用 9 个番茄种子合成，右键耕地一次铺满 3×3。
+     *
+     * <p>一次性消耗；没用上的种子退回玩家背包。
+     */
+    public static final DeferredItem<Item> TOMATO_SEED_PACKET = ITEMS.register("tomato_seed_packet",
+        () -> new TomatoSeedPacketItem(new Item.Properties()));
 }

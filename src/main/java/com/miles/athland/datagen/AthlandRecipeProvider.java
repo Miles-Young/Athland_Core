@@ -2,6 +2,7 @@ package com.miles.athland.datagen;
 
 import com.miles.athland.Athland;
 import com.miles.athland.item.AthlandItems;
+import com.miles.athland.item.TomatoSeedPacketItem;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -41,6 +42,10 @@ public class AthlandRecipeProvider extends RecipeProvider {
     protected void buildRecipes(RecipeOutput recipeOutput) {
         Ingredient egg = Ingredient.of(Items.EGG);
 
+        // 番茄种子包：9 个番茄种子 → 1 个包（无序合成）。
+        ShapelessRecipeBuilder shapelessSeedPacket =
+            ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, AthlandItems.TOMATO_SEED_PACKET.get());
+
         // 不做高炉（blasting）版本：原版食物一律没有高炉配方，高炉只处理矿物。
         SimpleCookingRecipeBuilder.smelting(egg, RecipeCategory.FOOD, AthlandItems.FRIED_EGG.get(), EXPERIENCE, COOKING_TIME)
             .unlockedBy("has_egg", has(Items.EGG))
@@ -68,6 +73,15 @@ public class AthlandRecipeProvider extends RecipeProvider {
             .requires(Items.EGG)
             .unlockedBy("has_egg", has(Items.EGG))
             .save(recipeOutput, recipeId("pidan"));
+
+        // 番茄种子包：9 个番茄种子。原版工作台 3×3 只放得下 9 个材料，
+        // 且取出成品时每格只扣 1 个物品，所以包内种子数 = 合成消耗数 = 9（否则会出现无限种子漏洞）。
+        for (int i = 0; i < TomatoSeedPacketItem.SEED_COUNT; i++) {
+            shapelessSeedPacket.requires(AthlandItems.TOMATO_SEEDS.get());
+        }
+        shapelessSeedPacket
+            .unlockedBy("has_tomato_seeds", has(AthlandItems.TOMATO_SEEDS.get()))
+            .save(recipeOutput, recipeId("tomato_seed_packet"));
     }
 
     /**

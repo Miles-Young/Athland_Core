@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "athland:tomato_seeds"
+    },
+    {
+      "item": "athland:tomato_seeds"
+    },
+    {
+      "item": "athland:tomato_seeds"
+    },
+    {
+      "item": "athland:tomato_seeds"
+    },
+    {
+      "item": "athland:tomato_seeds"
+    },
+    {
+      "item": "athland:tomato_seeds"
+    },
+    {
+      "item": "athland:tomato_seeds"
+    },
+    {
+      "item": "athland:tomato_seeds"
+    },
+    {
+      "item": "athland:tomato_seeds"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "athland:tomato_seed_packet"
+  }
+}

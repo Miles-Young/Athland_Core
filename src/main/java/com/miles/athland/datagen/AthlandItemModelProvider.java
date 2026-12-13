@@ -21,5 +21,10 @@ public class AthlandItemModelProvider extends ItemModelProvider {
         basicItem(AthlandItems.SALTED_EGG_OPENED.get());
         basicItem(AthlandItems.PIDAN.get());
         basicItem(AthlandItems.PIDAN_OPENED.get());
+        basicItem(AthlandItems.MIXED_SEEDS.get());
+        basicItem(AthlandItems.TOMATO.get());
+        basicItem(AthlandItems.GOLDEN_TOMATO.get());
+        basicItem(AthlandItems.TOMATO_SEEDS.get());
+        basicItem(AthlandItems.TOMATO_SEED_PACKET.get());
     }
 }

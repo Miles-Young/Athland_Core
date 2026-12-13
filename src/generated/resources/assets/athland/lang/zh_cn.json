@@ -1,9 +1,15 @@
 {
+  "block.athland.tomato_crop": "番茄植株",
   "item.athland.fried_egg": "煎蛋",
+  "item.athland.golden_tomato": "金番茄",
   "item.athland.hydrogel": "水凝胶",
+  "item.athland.mixed_seeds": "混合种子",
   "item.athland.pidan": "皮蛋",
   "item.athland.pidan_opened": "剥壳皮蛋",
   "item.athland.salted_egg": "咸蛋",
   "item.athland.salted_egg_opened": "剥壳咸蛋",
+  "item.athland.tomato": "番茄",
+  "item.athland.tomato_seed_packet": "番茄种子包",
+  "item.athland.tomato_seeds": "番茄种子",
   "itemGroup.athland": "艾瑟兰"
 }

@@ -1,6 +1,7 @@
 package com.miles.athland.datagen;
 
 import com.miles.athland.Athland;
+import com.miles.athland.block.AthlandBlocks;
 import com.miles.athland.item.AthlandItems;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.common.data.LanguageProvider;
@@ -32,6 +33,12 @@ public class AthlandLanguageProvider extends LanguageProvider {
                 add(AthlandItems.SALTED_EGG_OPENED.get(), "剥壳咸蛋");
                 add(AthlandItems.PIDAN.get(), "皮蛋");
                 add(AthlandItems.PIDAN_OPENED.get(), "剥壳皮蛋");
+                add(AthlandItems.MIXED_SEEDS.get(), "混合种子");
+                add(AthlandItems.TOMATO.get(), "番茄");
+                add(AthlandItems.GOLDEN_TOMATO.get(), "金番茄");
+                add(AthlandItems.TOMATO_SEEDS.get(), "番茄种子");
+                add(AthlandItems.TOMATO_SEED_PACKET.get(), "番茄种子包");
+                add(AthlandBlocks.TOMATO_CROP.get(), "番茄植株");
                 add("itemGroup." + Athland.MODID, "艾瑟兰");
             }
             default -> {
@@ -41,6 +48,12 @@ public class AthlandLanguageProvider extends LanguageProvider {
                 add(AthlandItems.SALTED_EGG_OPENED.get(), "Peeled Salted Egg");
                 add(AthlandItems.PIDAN.get(), "Pidan");
                 add(AthlandItems.PIDAN_OPENED.get(), "Peeled Pidan");
+                add(AthlandItems.MIXED_SEEDS.get(), "Mixed Seeds");
+                add(AthlandItems.TOMATO.get(), "Tomato");
+                add(AthlandItems.GOLDEN_TOMATO.get(), "Golden Tomato");
+                add(AthlandItems.TOMATO_SEEDS.get(), "Tomato Seeds");
+                add(AthlandItems.TOMATO_SEED_PACKET.get(), "Tomato Seed Packet");
+                add(AthlandBlocks.TOMATO_CROP.get(), "Tomato Plant");
                 add("itemGroup." + Athland.MODID, "Athland");
             }
         }
