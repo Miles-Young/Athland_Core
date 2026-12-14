@@ -1,9 +1,11 @@
 {
   "block.athland.tomato_crop": "Tomato Plant",
+  "entity.athland.mola": "Mola",
   "item.athland.fried_egg": "Fried Egg",
   "item.athland.golden_tomato": "Golden Tomato",
   "item.athland.hydrogel": "Hydrogel",
   "item.athland.mixed_seeds": "Mixed Seeds",
+  "item.athland.mola_spawn_egg": "Mola Spawn Egg",
   "item.athland.pidan": "Pidan",
   "item.athland.pidan_opened": "Peeled Pidan",
   "item.athland.salted_egg": "Salted Egg",

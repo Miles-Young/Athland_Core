@@ -25,6 +25,8 @@ Athland 是一个**冒险拓展**向的 Minecraft 模组，核心体验是**新�
 | 番茄（Tomato） | 作物。本模组第一个自有作物，植株 8 个生长阶段，只长在耕地上。成熟收获 1~3 个番茄 + 1~2 颗番茄种子，约 2% 额外掉 1 个金番茄。番茄回复 4 点（2 格）饱食度 / 2.4 饱和度。 |
 | 金番茄（Golden Tomato） | 料理。成熟番茄收获时的稀有掉落。回复 8 点（4 格）饱食度 / 12.8 饱和度，并给生命恢复 II 30 秒。 |
 | 番茄种子包（Tomato Seed Packet） | 工具。工作台用 9 个番茄种子合成。右键耕地一次铺满 3×3；耕地不足时没用上的种子退回背包（背包满则掉在脚下）。 |
+| 莫拉·角铃（Mola） | NPC。艾瑟兰的行商，会走会看你，暂只能用召唤蛋召唤。数据驱动的对话 / 交易 / 记忆系统见 [设计文档](docs/design/npc_mola.md)，尚未实现。 |
+| 莫拉·角铃召唤蛋（Mola Spawn Egg） | 调试用。右键方块把莫拉召唤到该位置。 |
 | 创意标签 | 物品归入 `athland` 创意标签。 |
 
 模组 ID `athland`，包名 `com.miles.athland`。数据生成（DataGen）基建已就位，资源由 `runData` 产出到 `src/generated/resources`。
@@ -70,6 +72,8 @@ cd Athland_Core
 | [`docs/design/preserved_eggs.md`](docs/design/preserved_eggs.md) | 咸蛋与皮蛋功能设计文档 |
 | [`docs/design/mixed_seeds.md`](docs/design/mixed_seeds.md) | 混合种子功能设计文档 |
 | [`docs/design/tomato.md`](docs/design/tomato.md) | 番茄与番茄种子包功能设计文档 |
+| [`docs/design/npc_mola.md`](docs/design/npc_mola.md) | NPC-莫拉·角铃功能设计文档（实体 / 模型 / 召唤蛋 + 美术转换管线） |
+| [`docs/design/npc_mola_dialogue.md`](docs/design/npc_mola_dialogue.md) | NPC-莫拉·角铃的对话 / 交易 / 记忆系统设计文档（**暂缓**，待排期） |
 
 风格条目未定稿处（如美术、命名规范）在 `style.md` 中标注为 TODO，后续功能设计以该文件为准。
 

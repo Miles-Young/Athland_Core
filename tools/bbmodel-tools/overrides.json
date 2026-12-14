@@ -1,0 +1,12 @@
+{
+  "_说明": "模型覆盖表：记录『与 bbmodel 默认 box UV 约定不一致』的调整，重新生成网格时自动应用。按模型文件名（去掉 .bbmodel 后缀）索引。",
+  "_可用字段": {
+    "groupRotation": "{ 组名: [x, y, z] } —— 覆盖组的旋转角度（度，Blockbench 坐标系）",
+    "groupOrigin": "{ 组名: [x, y, z] } —— 覆盖组的枢轴位置（Blockbench 绝对坐标：原点在脚底、y 向上）",
+    "groupRename": "{ 原名: 新名 } —— 覆盖组的最终名字",
+    "cubeMirror": "[立方体名 或 \"组名/立方体名\"] —— 该方块的 UV 是左右镜像的，生成时加 .mirror()"
+  },
+  "魔物娘-莫拉·角铃-BB模型": {
+    "cubeMirror": ["Right_Chest/right_chest"]
+  }
+}

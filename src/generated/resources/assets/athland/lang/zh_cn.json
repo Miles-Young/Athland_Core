@@ -1,9 +1,11 @@
 {
   "block.athland.tomato_crop": "番茄植株",
+  "entity.athland.mola": "莫拉·角铃",
   "item.athland.fried_egg": "煎蛋",
   "item.athland.golden_tomato": "金番茄",
   "item.athland.hydrogel": "水凝胶",
   "item.athland.mixed_seeds": "混合种子",
+  "item.athland.mola_spawn_egg": "莫拉·角铃召唤蛋",
   "item.athland.pidan": "皮蛋",
   "item.athland.pidan_opened": "剥壳皮蛋",
   "item.athland.salted_egg": "咸蛋",

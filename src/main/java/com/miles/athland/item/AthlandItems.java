@@ -4,12 +4,14 @@ import com.miles.athland.Athland;
 import com.miles.athland.block.AthlandBlocks;
 import com.miles.athland.component.AthlandComponents;
 import com.miles.athland.component.OxygenRestore;
+import com.miles.athland.entity.AthlandEntities;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemNameBlockItem;
+import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -140,4 +142,18 @@ public final class AthlandItems {
      */
     public static final DeferredItem<Item> TOMATO_SEED_PACKET = ITEMS.register("tomato_seed_packet",
         () -> new TomatoSeedPacketItem(new Item.Properties()));
+
+    /**
+     * 莫拉·角铃召唤蛋：调试 / 测试用，用来把 NPC 召唤到身边。
+     *
+     * <p>用 NeoForge 的 {@link DeferredSpawnEggItem} 而不是原版 {@code SpawnEggItem}：
+     * 后者的构造器接受 {@code EntityType} 实例，在注册期取 {@code DeferredHolder.get()}
+     * 会拿到未绑定的值；前者接受 {@code Supplier}，可以安全地延迟解析。
+     *
+     * <p>背景色与高亮色都给 {@code 0xFFFFFF}（纯白）：召唤蛋的贴图会被这两个颜色相乘，
+     * 而本模组的召唤蛋图标是美术手绘的彩色图形（兜帽 + 铃铛），一旦被染色就会失真。
+     * 贴图本身用普通的 {@code item/generated} 模型，不套原版的蛋形模板。
+     */
+    public static final DeferredItem<Item> MOLA_SPAWN_EGG = ITEMS.register("mola_spawn_egg",
+        () -> new DeferredSpawnEggItem(AthlandEntities.MOLA, 0xFFFFFF, 0xFFFFFF, new Item.Properties()));
 }

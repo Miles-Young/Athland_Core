@@ -38,7 +38,9 @@ public class AthlandLanguageProvider extends LanguageProvider {
                 add(AthlandItems.GOLDEN_TOMATO.get(), "金番茄");
                 add(AthlandItems.TOMATO_SEEDS.get(), "番茄种子");
                 add(AthlandItems.TOMATO_SEED_PACKET.get(), "番茄种子包");
+                add(AthlandItems.MOLA_SPAWN_EGG.get(), "莫拉·角铃召唤蛋");
                 add(AthlandBlocks.TOMATO_CROP.get(), "番茄植株");
+                add("entity.athland.mola", "莫拉·角铃");
                 add("itemGroup." + Athland.MODID, "艾瑟兰");
             }
             default -> {
@@ -53,7 +55,9 @@ public class AthlandLanguageProvider extends LanguageProvider {
                 add(AthlandItems.GOLDEN_TOMATO.get(), "Golden Tomato");
                 add(AthlandItems.TOMATO_SEEDS.get(), "Tomato Seeds");
                 add(AthlandItems.TOMATO_SEED_PACKET.get(), "Tomato Seed Packet");
+                add(AthlandItems.MOLA_SPAWN_EGG.get(), "Mola Spawn Egg");
                 add(AthlandBlocks.TOMATO_CROP.get(), "Tomato Plant");
+                add("entity.athland.mola", "Mola");
                 add("itemGroup." + Athland.MODID, "Athland");
             }
         }

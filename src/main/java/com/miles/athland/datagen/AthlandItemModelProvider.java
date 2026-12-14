@@ -26,5 +26,9 @@ public class AthlandItemModelProvider extends ItemModelProvider {
         basicItem(AthlandItems.GOLDEN_TOMATO.get());
         basicItem(AthlandItems.TOMATO_SEEDS.get());
         basicItem(AthlandItems.TOMATO_SEED_PACKET.get());
+        // 召唤蛋用普通的 generated 模型：原版的 item/template_spawn_egg 会强制使用
+        // 白色蛋形贴图 + 斑点覆盖层，而本作的召唤蛋图标是美术手绘的彩色图形，
+        // 用 generated 模型才能原样显示（染色已在物品注册时设为纯白）。
+        basicItem(AthlandItems.MOLA_SPAWN_EGG.get());
     }
 }

@@ -3,6 +3,7 @@ package com.miles.athland;
 import com.mojang.logging.LogUtils;
 import com.miles.athland.block.AthlandBlocks;
 import com.miles.athland.component.AthlandComponents;
+import com.miles.athland.entity.AthlandEntities;
 import com.miles.athland.item.AthlandItems;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -46,6 +47,7 @@ public class Athland {
                 output.accept(AthlandItems.GOLDEN_TOMATO.get());
                 output.accept(AthlandItems.TOMATO_SEEDS.get());
                 output.accept(AthlandItems.TOMATO_SEED_PACKET.get());
+                output.accept(AthlandItems.MOLA_SPAWN_EGG.get());
             })
             .build());
 
@@ -53,6 +55,7 @@ public class Athland {
         AthlandComponents.DATA_COMPONENTS.register(modEventBus);
         AthlandBlocks.BLOCKS.register(modEventBus);
         AthlandItems.ITEMS.register(modEventBus);
+        AthlandEntities.ENTITY_TYPES.register(modEventBus);
         CREATIVE_MODE_TABS.register(modEventBus);
     }
 }
