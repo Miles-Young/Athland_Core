@@ -38,3 +38,14 @@ run/
 **/src/generated/**/.cache/
 repo/
 !**/src/**/repo/
+
+### 开发期跑游戏留下的产物（gameDir 偶尔落在工程根目录） ###
+logs/
+world/
+crash-reports/
+screenshots/
+server.properties
+eula.txt
+usercache.json
+usernamecache.json
+options.txt
