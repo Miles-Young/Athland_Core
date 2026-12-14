@@ -1,0 +1,30 @@
+{
+  "start_at": "greet",
+  "states": {
+    "greet": {
+      "type": "default",
+      "speaker": { "translate": "entity.athland.mola" },
+      "text": { "translate": "dialogue.athland.mola.recruit.greet" },
+      "choices": [
+        {
+          "text": { "translate": "dialogue.athland.mola.recruit.choice.accept" },
+          "next": "recruit"
+        },
+        {
+          "text": { "translate": "dialogue.athland.mola.recruit.choice.decline" },
+          "next": "farewell"
+        }
+      ]
+    },
+    "recruit": {
+      "type": "recruit_mola",
+      "speaker": { "translate": "entity.athland.mola" },
+      "text": { "translate": "dialogue.athland.mola.recruit.accept" }
+    },
+    "farewell": {
+      "type": "end_dialogue",
+      "speaker": { "translate": "entity.athland.mola" },
+      "text": { "translate": "dialogue.athland.mola.farewell" }
+    }
+  }
+}

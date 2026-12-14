@@ -1,0 +1,43 @@
+{
+  "start_at": "greet",
+  "resume": {
+    "texts": [ { "translate": "dialogue.athland.mola.resume" } ],
+    "requires_all_flags": [ "met_mola" ]
+  },
+  "states": {
+    "greet": {
+      "type": "default",
+      "speaker": { "translate": "entity.athland.mola" },
+      "text": { "translate": "dialogue.athland.mola.first_meeting.greet" },
+      "choices": [
+        {
+          "text": { "translate": "dialogue.athland.mola.first_meeting.choice.trade" },
+          "next": "trade",
+          "set_flag": "met_mola",
+          "impression": "friendly"
+        },
+        {
+          "text": { "translate": "dialogue.athland.mola.first_meeting.choice.leave" },
+          "next": "farewell",
+          "set_flag": "met_mola",
+          "impression": "rude"
+        },
+        {
+          "text": { "translate": "dialogue.athland.mola.first_meeting.choice.challenge" },
+          "next": "farewell",
+          "set_flags": [ "met_mola", "mola_challenge_requested" ]
+        }
+      ]
+    },
+    "trade": {
+      "type": "open_trade",
+      "speaker": { "translate": "entity.athland.mola" },
+      "text": { "translate": "dialogue.athland.mola.trade" }
+    },
+    "farewell": {
+      "type": "end_dialogue",
+      "speaker": { "translate": "entity.athland.mola" },
+      "text": { "translate": "dialogue.athland.mola.farewell" }
+    }
+  }
+}

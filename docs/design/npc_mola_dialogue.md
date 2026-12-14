@@ -1,9 +1,13 @@
 # NPC-莫拉·角铃 · 对话 / 交易 / 记忆系统（npc_mola_dialogue）
 
-> **状态：暂缓。** 2026-12-14 决定「对话 / 交易 / 记忆系统先不做」。
+> **状态：2026-12-14 更新——对话 / 交易 / 记忆已进入施工；闲聊 / 自然生成 / 配置仍暂缓。**
 >
-> 本文档保留这部分系统的完整设计（调研结论、机制取舍、数据格式、踩过的坑），
-> 等到排期时可直接施工，不需要重新调研。
+> 交易按 §4.3 的 `Merchant` + 原版交易界面 + JSON 交易池实现，初始货架用原版物品兑换（§9 选项 A）。
+> 对话按 §4.4 / §4.6 / §4.7 / §4.11 / §4.12 实现：数据驱动对话图、服务端权威会话、三个 payload、底部对话框。
+> 战斗 / 招募 / 伙伴（含「先战斗」口径）另立 [`npc_mola_recruit.md`](npc_mola_recruit.md)。
+>
+> 本文档同时保留暂缓部分的完整设计（调研结论、机制取舍、数据格式、踩过的坑），
+> 排期时可直接施工，不需要重新调研。
 >
 > 实体本体（模型 / 渲染 / 召唤蛋）已实现，见 [`npc_mola.md`](npc_mola.md)。
 
@@ -42,7 +46,7 @@ Athland 目前只有**静态内容**：物品、作物、方块。玩家在艾�
 
 **非目标**
 
-- 不做驯服 / 伙伴 / 跨维度跟随 / 指令系统。
+- 不做跨维度跟随 / 伙伴背包 / 指令键位（基础招募与 `FOLLOW / STAY / WANDER` 见 [`npc_mola_recruit.md`](npc_mola_recruit.md)）。
 - 不做战斗 AI（NPC 受击只会逃跑，不主动攻击、不反击）。
 - 不做任务（quest）系统、不做主线剧情、不做 NPC 之间的社交。
 - 不做自定义 NPC 渲染模型（不引 Geckolib），沿用原版人形模型。
@@ -260,7 +264,7 @@ PlayerMemory            ← 玩家侧  对每个 NPC 的记忆（名字 / 印象
 
 | 字段 | 类型 | 说明 |
 |---|---|---|
-| `type` | enum | `default`（默认）/ `end_dialogue`（结束）/ `open_trade`（开交易界面） |
+| `type` | enum | `default`（默认）/ `end_dialogue`（结束）/ `open_trade`（开交易界面）/ `recruit_mola`（招募莫拉为伙伴） |
 | `speaker` | Component | 说话人名字（通常 `{"translate":"entity.athland.mola"}`） |
 | `text` | Component | 本节点台词 |
 | `texts` | Component[] | 随机台词池；非空时优先于 `text` |
@@ -273,6 +277,7 @@ PlayerMemory            ← 玩家侧  对每个 NPC 的记忆（名字 / 印象
 | `text` | Component | 选项文字 |
 | `next` | string | 目标：`<节点ID>` 或 `<命名空间>:<路径>#<节点ID>`（跨对话跳转） |
 | `set_flag` | string | 置位一个旗标（同时进会话旗标与记忆旗标） |
+| `set_flags` | string[] | 一次置位多个旗标（与 `set_flag` 可并存） |
 | `impression` | string | 写入对玩家的印象（如 `rude` / `friendly`），跨会话保留 |
 | `requires_flag` | string | 旗标存在才显示 |
 | `requires_all_flags` | string[] | 全部存在才显示 |
@@ -288,10 +293,10 @@ PlayerMemory            ← 玩家侧  对每个 NPC 的记忆（名字 / 印象
 - **逐文件隔离**：单个文件解析失败只记日志并跳过，不影响其余对话（fail-soft）。
 - **校验后入库**（fail-closed）：校验不通过的文件**不入表**，日志给出可定位的错误。校验项：
   1. `start_at` 指向的节点存在；
-  2. 非 `end_dialogue` 节点至少有一个选项；
+  2. `default` 节点至少有一个选项（`end_dialogue` / `open_trade` / `recruit_mola` 除外）；
   3. 每个 `next` 可解析、且同文件目标节点存在（跨文件目标只校验格式，跨文件存在性在运行时解析，解析不到则结束会话）；
   4. 从 `start_at` 出发可达所有节点（不可达节点报错，防拼写残留）；
-  5. 每个节点都能走到某个 `end_dialogue`（防死循环）。
+  5. 每个节点都能走到某个 `end_dialogue` / `open_trade` / `recruit_mola`（防死循环）。
 - 校验日志示例：`对话 athland:mola/greeting：节点 'greet' 的 next 指向了不存在的节点 'greeet'`。
 
 ### 4.5 旗标与记忆
@@ -304,7 +309,7 @@ PlayerMemory            ← 玩家侧  对每个 NPC 的记忆（名字 / 印象
 | 记忆旗标 | 跨会话；随玩家存档持久化 | `met_mola`、`greeted_rude` |
 | 环境旗标 | 每次实时计算，不存储 | `dimension:minecraft:overworld`、`has_minecraft:emerald` |
 
-环境旗标的计算入口统一为 `DialogueSessionRegistry#collectFlags(player, npc)`：遍历玩家背包，把「背包里有某物品」翻译成 `has_<注册名>`；维度翻译成 `dimension:<维度ID>`；再叠加派生旗标——其中 **`met_<npc>`（已认识该 NPC）** 由「该玩家的记忆里已有这个 NPC 的条目」直接推出，不需要数据包显式设置。
+环境旗标的计算入口统一为 `DialogueSessionRegistry#collectFlags(player)`：遍历玩家背包，把「背包里有某物品」翻译成 `has_<注册名>`；维度翻译成 `dimension:<维度ID>`；再叠加派生旗标——其中 **`met_<npc>`（已认识该 NPC）** 由「该玩家的记忆里已有这个 NPC 的条目」直接推出，不需要数据包显式设置。
 
 **记忆**挂在玩家身上（`Player#getPersistentData()`），键 = NPC 注册名：
 
@@ -360,13 +365,16 @@ public record DialogueSession(int entityId, ResourceLocation dialogueId, String 
 **为什么客户端只回传下标**：服务端用自己的旗标重新算一遍可见选项，再按下标取。客户端伪造下标最多只能选中一个**当前确实可见**的选项，隐藏分支永远选不到；线路上也只有两个 int。
 
 **会话失效与关闭**：
-
 | 触发 | 处理 |
 |---|---|
 | 玩家 ESC 关闭界面 | 客户端发关闭包 → 服务端结束会话；**若当前节点可安全续谈**，把断点写进记忆 |
 | 玩家走远（> 8 格）或 NPC 死亡 / 被卸载 | NPC 的 `tick()` 调用 `DialogueSessionRegistry#endInvalidSessions(this)`，发现失效即发关闭包并结束会话 |
 | 玩家退出游戏 | 服务端在玩家下线时结束其会话 |
 | 另一个玩家右键同一 NPC | 结束前一个玩家的会话（同一 NPC 同时只服务一人） |
+
+**对话期间 NPC 站住**：会话存在时 NPC 不挪窝（`Mola#isBusy()` 把「有人在跟我说话」也算作忙）——
+停导航 + 清水平速度，`RandomStrollGoal` / `MeleeAttackGoal` 同时被禁用（说话时不该走开，更不该动手）。
+交易界面开着时同样站住（`tradingPlayer != null`）。
 
 **断点续谈**：对话文件的 `resume` 块给出「上次没聊完」的引导语；下次右键时若记忆里有断点且 `resume.requires_all_flags` 仍满足，则先播引导语，再回到断点节点。只有**无副作用**的节点（`default` / `end_dialogue`）可作为断点——`open_trade` 这类会开界面的节点不作断点。
 
@@ -508,9 +516,9 @@ NeoForge `ModConfigSpec`（common），注册名 `athland`：
 
 ---
 
-## 5. 文件规划（暂缓，待排期时施工）
+## 5. 文件规划（对话 / 交易 / 记忆已施工，闲聊 / 自然生成仍暂缓）
 
-**新建（Java）**
+**已建（Java）**
 
 ```
 src/main/java/com/miles/athland/npc/dialogue/DialogueDefinition.java 对话 record（节点 / 选项 / resume）
@@ -520,27 +528,39 @@ src/main/java/com/miles/athland/npc/dialogue/DialogueValidator.java  对话校�
 src/main/java/com/miles/athland/npc/session/DialogueSession.java      会话 record
 src/main/java/com/miles/athland/npc/session/DialogueSessionRegistry.java  会话表 + 旗标合并 + 节点推进
 src/main/java/com/miles/athland/npc/memory/NpcMemory.java             玩家侧记忆读写（名字 / 印象 / 旗标 / 断点）
+src/main/java/com/miles/athland/npc/trade/NpcTradeData.java           交易池 record（池 / 条目 / 成本 / 结果）
 src/main/java/com/miles/athland/npc/trade/NpcTradeRegistry.java        交易池表 + revision
 src/main/java/com/miles/athland/npc/trade/NpcTradeReloadListener.java  重载监听器
-src/main/java/com/miles/athland/npc/chatter/NpcChatterRegistry.java    闲聊池表
-src/main/java/com/miles/athland/npc/chatter/NpcChatterReloadListener.java 重载监听器
 src/main/java/com/miles/athland/network/AthlandNetwork.java           payload 注册
 src/main/java/com/miles/athland/network/DialogueOpenPayload.java
 src/main/java/com/miles/athland/network/DialogueClosePayload.java
 src/main/java/com/miles/athland/network/DialogueChoicePayload.java
 src/main/java/com/miles/athland/client/screen/NpcDialogueScreen.java  对话界面
+src/main/java/com/miles/athland/event/AthlandNpcEvents.java           重载监听 / 断线清理等事件订阅
+```
+
+**待建（Java）**
+
+```
+src/main/java/com/miles/athland/npc/chatter/NpcChatterRegistry.java    闲聊池表
+src/main/java/com/miles/athland/npc/chatter/NpcChatterReloadListener.java 重载监听器
 src/main/java/com/miles/athland/entity/MolaSpawnRules.java          生成闸门（密度 / 光照 / 频率）
-src/main/java/com/miles/athland/event/AthlandNpcEvents.java           重载监听 / 生成条件等事件订阅
 src/main/java/com/miles/athland/datagen/AthlandBiomeTagsProvider.java 产出 mola_spawn_biomes
 ```
 
-**新建（资源）**
+**已建（资源）**
 
 ```
-src/main/resources/assets/athland/textures/gui/dialogue.png           对话框贴图
 src/main/resources/data/athland/dialogues/mola_greeting.json         对话数据
 src/main/resources/data/athland/dialogues/mola_first_meeting.json    对话数据
+src/main/resources/data/athland/dialogues/mola_recruit.json          对话数据（recruit_mola 入口）
 src/main/resources/data/athland/npc_trades/mola.json                 交易数据
+```
+
+**待建（资源）**
+
+```
+src/main/resources/assets/athland/textures/gui/dialogue.png           对话框贴图（v1 先用半透明纯色面板占位）
 src/main/resources/data/athland/npc_chatter/mola/idle.txt            闲聊池
 src/main/resources/data/athland/npc_chatter/mola/greet.txt           闲聊池
 src/main/resources/data/athland/npc_chatter/mola/trade_open.txt      闲聊池
@@ -568,7 +588,7 @@ data/athland/tags/worldgen/biome/mola_spawn_biomes.json
 
 ---
 
-## 6. 验收标准（暂缓部分）
+## 6. 验收标准（#9–10 交易部分本次执行，其余暂缓）
 
 1. `.\gradlew.bat compileJava` / `build` 通过，无新增依赖（`build.gradle` 不变）。
 2. `.\gradlew.bat runData` 通过，产出 `mola_spawn_biomes.json`，且与手写资源**无重名路径**。
@@ -584,6 +604,19 @@ data/athland/tags/worldgen/biome/mola_spawn_biomes.json
 12. 走远 8 格以上后，对话界面**自动关闭**（不发任何客户端包也会被 NPC tick 关掉）。
 13. NPC 死亡 / 被杀死时，进行中的对话界面自动关闭，不残留。
 14. 数据包校验：故意写错 `next` 指向不存在的节点 → 服务端日志出现可定位的错误，该对话文件**不入表**（右键 NPC 有兜底提示，不崩）。
+
+### 6.1 离线数据校验（不进游戏就能查 JSON）
+
+对话 JSON 写错是**静默失败**：文件不入表 → 右键 NPC 只看到兜底提示，很容易以为「对话没写对」。为此可以脱离游戏跑一遍真正的重载监听器：
+
+1. 拿到运行时 classpath（Gradle 初始化脚本打印 `sourceSets.main.runtimeClasspath`）；
+2. 用这个 classpath 编译一个小校验器，放在 `com.miles.athland.npc.dialogue` / `com.miles.athland.npc.trade` 包里（同包才能调 protected 的 `apply()`）；
+3. 运行时先 `Bootstrap.bootStrap()` 初始化注册表，再把 `data/athland/dialogues`、`data/athland/npc_trades` 喂给监听器；
+4. 检查 `DialogueRegistry` / `NpcTradeRegistry` 里有没有拿到条目，再跑 `DialogueValidator` 和 `NpcTradeRegistry.roll`。
+
+> 离线跑 Minecraft 注册表需要两个补丁：`LoadingModList` 置一个空实例（否则 `FeatureFlagLoader` NPE）、`SharedConstants.tryDetectVersion()`（否则报「Game version not set」）。
+>
+> 这个校验器已经抓到一个真 bug：`Choice#visible` 里 `hidden_if_all_flags` 为空列表时被 `containsAll` 判成「条件全满足」，导致**所有选项都被藏起来**（界面上一个选项都没有）。空列表必须表示「没有隐藏条件」。
 
 ---
 
@@ -634,6 +667,12 @@ data/athland/tags/worldgen/biome/mola_spawn_biomes.json
 | 2026-12-14 | 同一 NPC 同时只服务一名玩家 | 实现最简；多人同屏对话需要额外的会话广播模型 |
 
 | 2026-12-14 | **对话 / 交易 / 记忆系统暂缓**，本文档转为待排期的设计存档 | 当前优先把实体本体 + 模型 + 召唤蛋做出来验证；对话 / 交易需要莫拉的身份设定与货架内容先定稿（见 §9），过早实现会返工。调研结论与机制设计保留，排期时可直接施工 |
+| 2026-12-14 | **改**：交易按 §4.3 施工，货架用原版物品兑换（§9 选项 A） | 用户确认「按现设计施工」并选定原版物品兑换；交易机制与内容数据可以脱离对话系统先验证 |
+| 2026-12-14 | v1 交易入口先用右键直连，暂不接 §4.7 的对话节点 | 对话系统仍暂缓；入口偏差记入 `npc_mola_recruit.md` §4.4 / §9，待确认后再接回 `open_trade` 节点 |
+| 2026-12-14 | 战斗 / 招募 / 伙伴从「非目标」改为独立设计 `npc_mola_recruit.md` | 用户口径「先战斗」，参考 Ivy 的战斗 / 招募 / 伙伴链路，但只取机制骨架，不引 GeckoLib |
+| 2026-12-14 | 对话系统纳入本次施工，交易 / 招募改走 `open_trade` / `recruit_mola` 节点 | 用户选择「纳入，按现设计施工」；去掉右键直连偏差，恢复对话↔交易的连续流程 |
+| 2026-12-14 | 对话框先不产出 `dialogue.png` 贴图，用半透明纯色面板占位 | 美术未定稿；避免为矩形新增二进制资源，后续可只改 `NpcDialogueScreen` 不加类 |
+| 2026-12-14 | 关闭请求复用 `DialogueChoicePayload(index=-1)`，不新增 C→S 关闭包 | 同一个关闭动作注册两条方向的同类型 payload 会冲突；-1 天然表示「无选项，仅关闭」 |
 
 ---
 
@@ -661,6 +700,8 @@ data/athland/tags/worldgen/biome/mola_spawn_biomes.json
   注册名 `athland:mola` 随之可改。
 
 **3. 初始货架内容**
+
+> **已定（2026-12-14）：A 原版物品兑换。** 绿宝石 ↔ 食物 / 材料，纯作机制演示。
 
 Athland 暂无稀有材料。请确认 v1 货架用什么：
 - **A（推荐）** 原版物品兑换（绿宝石 ↔ 食物 / 材料），纯作机制演示；

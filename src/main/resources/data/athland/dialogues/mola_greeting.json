@@ -1,0 +1,40 @@
+{
+  "start_at": "greet",
+  "resume": {
+    "texts": [ { "translate": "dialogue.athland.mola.resume" } ],
+    "requires_all_flags": [ "met_mola" ]
+  },
+  "states": {
+    "greet": {
+      "type": "default",
+      "speaker": { "translate": "entity.athland.mola" },
+      "text": { "translate": "dialogue.athland.mola.greeting" },
+      "choices": [
+        {
+          "text": { "translate": "dialogue.athland.mola.greeting.choice.trade" },
+          "next": "trade"
+        },
+        {
+          "text": { "translate": "dialogue.athland.mola.greeting.choice.challenge" },
+          "next": "farewell",
+          "set_flag": "mola_challenge_requested",
+          "hidden_if_flag": "mola_challenge_won"
+        },
+        {
+          "text": { "translate": "dialogue.athland.mola.greeting.choice.leave" },
+          "next": "farewell"
+        }
+      ]
+    },
+    "trade": {
+      "type": "open_trade",
+      "speaker": { "translate": "entity.athland.mola" },
+      "text": { "translate": "dialogue.athland.mola.trade" }
+    },
+    "farewell": {
+      "type": "end_dialogue",
+      "speaker": { "translate": "entity.athland.mola" },
+      "text": { "translate": "dialogue.athland.mola.farewell" }
+    }
+  }
+}

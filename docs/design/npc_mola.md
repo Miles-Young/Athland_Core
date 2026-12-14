@@ -1,8 +1,9 @@
 # NPC-莫拉·角铃（npc_mola）
 
-> **当前范围：NPC 本体 + 模型 + 召唤蛋。**
-> 对话 / 交易 / 记忆 / 闲聊 / 自然生成系统**已决定暂缓**，
-> 完整设计保留在 [`npc_mola_dialogue.md`](npc_mola_dialogue.md)（待排期时直接施工）。
+> **当前范围：NPC 本体 + 模型 + 召唤蛋；对话 / 交易 / 记忆 / 战斗 / 招募 / 伙伴已纳入施工。**
+> 对话 / 交易 / 记忆设计见 [`npc_mola_dialogue.md`](npc_mola_dialogue.md)；
+> 战斗 → 招募 → 伙伴设计见 [`npc_mola_recruit.md`](npc_mola_recruit.md)。
+> 闲聊 / 自然生成 / ModConfigSpec 仍暂缓。
 >
 > 本文原以占位名「艾瑟兰行商 / peddler」起草，美术资产到位后身份确定为
 > **莫拉·角铃（魔物娘）**，注册名 `athland:mola`。
@@ -39,10 +40,10 @@ Athland 目前只有**静态内容**：物品、作物、方块。玩家在艾�
 
 **非目标（本次不做）**
 
-- 不做对话 / 交易 / 记忆 / 闲聊系统——见 [`npc_mola_dialogue.md`](npc_mola_dialogue.md)。
+- 不做对话 / 记忆 / 闲聊系统——见 [`npc_mola_dialogue.md`](npc_mola_dialogue.md)。交易按该文档 §4.3 单独施工。
 - 不做自然生成（等莫拉的身份设定与出场位置定稿后再做，见该文档 §9）。
-- 不做驯服 / 伙伴 / 跨维度跟随 / 指令系统。
-- 不做战斗 AI：NPC 受击只会逃跑，不主动攻击、不反击。
+- 不做跨维度跟随 / 伙伴背包 / 倒地救援；基础招募与 `FOLLOW / STAY / WANDER` 见 [`npc_mola_recruit.md`](npc_mola_recruit.md)。
+- 不做主动攻击；受击反击、低血认输的战斗闭环见 [`npc_mola_recruit.md`](npc_mola_recruit.md)。
 - 不做任务（quest）系统、不做主线剧情、不做 NPC 之间的社交。
 - 不做自定义渲染模型（不引 GeckoLib），沿用原版 humanoid 模型体系。
 
@@ -342,6 +343,7 @@ assets/athland/lang/en_us.json / zh_cn.json（更新）
 | 2026-12-14 | 微调写进 `tools/bbmodel-tools/overrides.json`，**不直接改生成的 `MolaMesh.java`** | 生成物是「从 bbmodel 算出来的」，直接改会被下次重新生成覆盖，且会让代码与美术源文件悄悄分叉。覆盖表让生成物**永远可复现** |
 | 2026-12-14 | 镜像方块用 `overrides.json` 的 `cubeMirror` 生成 `.mirror(true)` | `right_chest` 六个面的 U 都反向（美术镜像复制），这是 `.mirror()` 才能表达的状态；只改 `texOffs` 修不了。已加入 `cubeMirror: ["Right_Chest/right_chest"]` |
 | 2026-12-14 | **对话 / 交易 / 记忆 / 闲聊 / 自然生成系统暂缓** | 莫拉的身份设定、初始货架、对话文本都还没定（`npc_mola_dialogue.md` §9），过早实现会返工。先把实体本体 + 模型 + 召唤蛋做出来验证；那部分系统的完整设计保留在 `npc_mola_dialogue.md`，排期时可直接施工 |
+| 2026-12-14 | **改**：交易按 `npc_mola_dialogue.md` §4.3 施工；战斗 / 招募 / 伙伴另立 `npc_mola_recruit.md` | 用户确认「按现设计施工」且货架用原版物品兑换；「先战斗」口径需要把战斗作为招募前置门槛。对话 / 记忆 / 闲聊 / 自然生成仍暂缓 |
 
 ---
 

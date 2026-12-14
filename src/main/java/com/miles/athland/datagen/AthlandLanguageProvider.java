@@ -42,6 +42,29 @@ public class AthlandLanguageProvider extends LanguageProvider {
                 add(AthlandBlocks.TOMATO_CROP.get(), "番茄植株");
                 add("entity.athland.mola", "莫拉·角铃");
                 add("itemGroup." + Athland.MODID, "艾瑟兰");
+                add("container.athland.npc_dialogue", "交谈");
+                add("command.athland.mola.follow", "指令：跟随");
+                add("command.athland.mola.stay", "指令：停留");
+                add("command.athland.mola.wander", "指令：游荡");
+                add("message.athland.dialogue.missing", "……没什么好说的。");
+                add("message.athland.mola.yield", "莫拉·角铃认输了：「行吧，你赢了。」");
+                add("message.athland.mola.recruited", "莫拉·角铃决定与你同行。");
+                add("message.athland.trade.empty", "货架空了，晚点再来。");
+                add("dialogue.athland.mola.resume", "（接着上次的话题……）");
+                add("dialogue.athland.mola.first_meeting.greet", "你是新来的旅人？我这儿有吃的，也有机会。");
+                add("dialogue.athland.mola.first_meeting.choice.trade", "看看你的货。");
+                add("dialogue.athland.mola.first_meeting.choice.leave", "不必了。");
+                add("dialogue.athland.mola.first_meeting.choice.challenge", "想试试你的身手？");
+                add("dialogue.athland.mola.greeting", "又见面了。要看点什么？");
+                add("dialogue.athland.mola.greeting.choice.trade", "交易");
+                add("dialogue.athland.mola.greeting.choice.challenge", "想试试你的身手。");
+                add("dialogue.athland.mola.greeting.choice.leave", "先走了。");
+                add("dialogue.athland.mola.recruit.greet", "你赢了……然后呢？");
+                add("dialogue.athland.mola.recruit.choice.accept", "跟我走吧。");
+                add("dialogue.athland.mola.recruit.choice.decline", "算了。");
+                add("dialogue.athland.mola.recruit.accept", "好，我跟着你。");
+                add("dialogue.athland.mola.trade", "挑点喜欢的吧。");
+                add("dialogue.athland.mola.farewell", "路上小心。");
             }
             default -> {
                 add(AthlandItems.HYDROGEL.get(), "Hydrogel");
@@ -59,6 +82,29 @@ public class AthlandLanguageProvider extends LanguageProvider {
                 add(AthlandBlocks.TOMATO_CROP.get(), "Tomato Plant");
                 add("entity.athland.mola", "Mola");
                 add("itemGroup." + Athland.MODID, "Athland");
+                add("container.athland.npc_dialogue", "Talk");
+                add("command.athland.mola.follow", "Command: Follow");
+                add("command.athland.mola.stay", "Command: Stay");
+                add("command.athland.mola.wander", "Command: Wander");
+                add("message.athland.dialogue.missing", "... Nothing to say.");
+                add("message.athland.mola.yield", "Mola yields: \"Fine, you win.\"");
+                add("message.athland.mola.recruited", "Mola has decided to travel with you.");
+                add("message.athland.trade.empty", "Shelves are empty. Come back later.");
+                add("dialogue.athland.mola.resume", "(Where were we...)");
+                add("dialogue.athland.mola.first_meeting.greet", "A new traveler? I have food, and chances.");
+                add("dialogue.athland.mola.first_meeting.choice.trade", "Let me see your wares.");
+                add("dialogue.athland.mola.first_meeting.choice.leave", "No need.");
+                add("dialogue.athland.mola.first_meeting.choice.challenge", "Care to test your strength?");
+                add("dialogue.athland.mola.greeting", "Back again. Looking for something?");
+                add("dialogue.athland.mola.greeting.choice.trade", "Trade");
+                add("dialogue.athland.mola.greeting.choice.challenge", "Let's test your strength.");
+                add("dialogue.athland.mola.greeting.choice.leave", "I'll be going.");
+                add("dialogue.athland.mola.recruit.greet", "You won... and now?");
+                add("dialogue.athland.mola.recruit.choice.accept", "Come with me.");
+                add("dialogue.athland.mola.recruit.choice.decline", "Never mind.");
+                add("dialogue.athland.mola.recruit.accept", "Alright, I'll follow you.");
+                add("dialogue.athland.mola.trade", "Take your pick.");
+                add("dialogue.athland.mola.farewell", "Stay safe out there.");
             }
         }
     }

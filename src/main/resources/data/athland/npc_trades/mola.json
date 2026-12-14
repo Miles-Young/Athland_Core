@@ -1,0 +1,43 @@
+{
+  "restock_interval_ticks": 2400,
+  "pools": [
+    {
+      "rolls": 3,
+      "entries": [
+        {
+          "weight": 3,
+          "trade": {
+            "cost_a": { "item": "minecraft:emerald", "count": 6 },
+            "result": { "item": "minecraft:cooked_beef", "count": 4 },
+            "max_uses": 8,
+            "xp": 0,
+            "price_multiplier": 0.0
+          }
+        },
+        {
+          "weight": 2,
+          "trade": {
+            "cost_a": { "item": "minecraft:emerald", "count": { "min": 2, "max": 5 } },
+            "result": { "item": "minecraft:bread", "count": 6 },
+            "max_uses": 12,
+            "xp": 0,
+            "price_multiplier": 0.0
+          }
+        },
+        {
+          "weight": 1,
+          "trade": {
+            "cost_a": { "item": "minecraft:iron_ingot", "count": 4 },
+            "results": [
+              { "weight": 1, "item": "minecraft:iron_sword", "count": 1 },
+              { "weight": 2, "item": "minecraft:iron_axe", "count": 1 }
+            ],
+            "max_uses": 1,
+            "xp": 0,
+            "price_multiplier": 0.0
+          }
+        }
+      ]
+    }
+  ]
+}
